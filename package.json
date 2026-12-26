@@ -1,0 +1,1 @@
+{ "name": "virtual-arabic-keyboard", "version": "1.0.0", "private": true, "description": "On-screen and physical-key Arabic keyboard with phonetic layout and harakat", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

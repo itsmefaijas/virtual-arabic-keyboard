@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Arabic Keyboard — type Arabic online without installing anything</title>
+<meta name="description" content="Type Arabic on any computer: click the on-screen keyboard or use your own keys with the standard Arabic layout or an easy phonetic layout. Add harakat, switch to ٠١٢ digits, then copy or share on WhatsApp.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Virtual Arabic Keyboard</h1><p class="ar" dir="rtl">لوحة مفاتيح عربية</p></header>
+<main>
+<section class="card">
+  <textarea id="text" class="ar" dir="rtl" lang="ar" spellcheck="false" placeholder="اكتب هنا…"></textarea>
+  <div class="row">
+    <label class="field">Layout<select id="layout"><option value="standard">Standard Arabic (101)</option><option value="phonetic">Phonetic (s = س, b = ب)</option></select></label>
+    <label class="field"><span><input id="phys" type="checkbox" checked> Use my keyboard too</span></label>
+    <label class="field"><span><input id="indic" type="checkbox"> Arabic digits ٠١٢</span></label>
+    <label class="field">Size<input id="size" type="range" min="1" max="3" step="0.1" value="1.6"></label>
+  </div>
+  <div class="row"><button class="primary" id="copy" type="button">Copy</button><button id="wa" type="button">Share on WhatsApp</button><button id="search" type="button">Search Google</button><button id="clear" type="button">Clear</button><span class="note" id="count"></span></div>
+  <div class="kb ar" id="kb" aria-label="On-screen Arabic keyboard"></div>
+  <h3>Harakat</h3><div class="har ar" id="har"></div>
+</section>
+<section class="card"><h2>Phonetic layout</h2><p class="note" id="phon"></p></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/virtual-arabic-keyboard">Source on GitHub</a> · MIT</footer>
+<script src="kb.js"></script><script src="app.js"></script>
+</body></html>
