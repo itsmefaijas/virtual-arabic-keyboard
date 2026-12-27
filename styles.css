@@ -102,3 +102,11 @@ textarea#text{width:100%;min-height:9rem;font-size:1.6rem;line-height:1.8}
 .kb .wide{max-width:7rem;flex:2;font-size:.9rem}.kb .space{max-width:24rem;flex:8}
 .kb .on{background:#1E9FE6;color:#fff;border-color:#1E9FE6}
 .har{display:flex;flex-wrap:wrap;gap:.3rem}.har button{font-size:1.4rem;min-width:3rem}
+
+/* v3 features */
+.quick,.sugg,.snips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}.sugg{min-height:2.2rem}
+.chip{border-radius:999px;padding:.25rem .8rem;font-size:1.05rem}
+.rom{color:var(--muted);font-size:.85rem;margin:.2rem 0;direction:ltr;text-align:left;min-height:1.2em}
+.tools button{font-size:.82rem}
+.snip{display:inline-flex;align-items:center}.snip .x{padding:.1rem .4rem;font-size:.7rem;margin-inline-start:.15rem}
+.kb button.hit{background:var(--blue);color:#fff;transform:scale(.95)}

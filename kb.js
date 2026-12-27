@@ -35,5 +35,43 @@
     return { value: before.slice(0, before.length - cut) + value.slice(start), caret: start - cut };
   }
   function toIndic(s) { return String(s || '').replace(/[0-9]/g, function (d) { return INDIC[+d]; }); }
-  return { ROWS: ROWS, BY_CODE: BY_CODE, PHONETIC: PHONETIC, HARAKAT: HARAKAT, mapKey: mapKey, insert: insert, backspace: backspace, toIndic: toIndic };
+  /* Common words and phrases for suggestions and the quick bar. */
+  var COMMON = ('السلام عليكم|وعليكم السلام|مرحبا|أهلا وسهلا|صباح الخير|مساء الخير|شكرا|شكرا جزيلا|عفوا|من فضلك|لو سمحت|إن شاء الله|ما شاء الله|الحمد لله|بسم الله|نعم|لا|كيف حالك|بخير|مع السلامة|إلى اللقاء|تفضل|آسف|مبروك|عيد مبارك|رمضان كريم|جمعة مباركة|' +
+    'أنا|أنت|هو|هي|نحن|هم|هذا|هذه|ذلك|التي|الذي|في|من|إلى|على|عن|مع|بعد|قبل|عند|كل|بين|حتى|لكن|أو|ثم|إذا|لأن|أيضا|جدا|فقط|' +
+    'اليوم|غدا|أمس|الآن|الساعة|الوقت|الأسبوع|الشهر|السنة|صباحا|مساء|' +
+    'سيارة|ورشة|خدمة|صيانة|زيت|فحص|موعد|سعر|ريال|درهم|دينار|مجانا|عرض|خصم|طلب|توصيل|عنوان|هاتف|رقم|واتساب|موقع|شركة|عمل|موظف|عميل|فاتورة|دفع|' +
+    'مسقط|صحار|صلالة|نزوى|صور|دبي|أبوظبي|الشارقة|الرياض|الدوحة|الكويت|المنامة|عمان|الإمارات|السعودية|قطر|البحرين|' +
+    'بيت|مدرسة|مسجد|سوق|مطعم|مستشفى|صيدلية|مطار|فندق|ماء|قهوة|شاي|خبز|أكل|كبير|صغير|جديد|جميل|سريع|سهل|مهم|ممكن|يوجد|أريد|أحتاج|ساعدني|أين|متى|كم|لماذا|ماذا|كيف|هل').split('|');
+  /** words starting with what is typed (alef forms count as one) */
+  function suggest(prefix, k) {
+    var norm = function (s) { return String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا'); }, p = norm(prefix || '');
+    if (!p) return []; return COMMON.filter(function (w) { return norm(w).indexOf(p) === 0 && norm(w) !== p; }).slice(0, k || 6);
+  }
+  /** the word being typed just before the caret */
+  function lastWord(value, caret) { var b = String(value || '').slice(0, caret == null ? String(value || '').length : caret), m = b.match(/[\u0600-\u06FF]+$/); return m ? { word: m[0], start: b.length - m[0].length } : { word: '', start: b.length }; }
+  /** text typed with the wrong keyboard: 'toArabic' turns hgsghl into السلام, 'toLatin' the other way */
+  function fixLayout(s, dir) {
+    var a2l = {}, l2a = {}; ROWS.forEach(function (r) { r.forEach(function (k) { if (/[a-z;',.\[\]`\/]/.test(k[1])) { l2a[k[1]] = k[2]; if (!(k[2] in a2l)) a2l[k[2]] = k[1]; } }); });
+    s = String(s || '');
+    if (dir === 'toLatin') return s.split('').map(function (c) { return a2l[c] || c; }).join('');
+    return s.split('').map(function (c) { var lc = c.toLowerCase(); return l2a[lc] !== undefined && /[a-z;',.\[\]`\/]/.test(lc) ? l2a[lc] : c; }).join('');
+  }
+  function stripHarakat(s) { return String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, ''); }
+  function toWestern(s) { return String(s || '').replace(/[٠-٩]/g, function (d) { return String(INDIC.indexOf(d)); }).replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); }); }
+  /** rough Latin reading, to check what was typed */
+  var ROM = { 'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'aa', 'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': "'", 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a', 'ة': 'a', 'ء': "'", 'ئ': "'", 'ؤ': "'", 'َ': 'a', 'ِ': 'i', 'ُ': 'u', 'ً': 'an', 'ٍ': 'in', 'ٌ': 'un', '،': ',', '؟': '?', '؛': ';' };
+  function romanize(s) {
+    var out = '', a = Array.from(String(s || '')), lastC = '', lastAt = 0;
+    a.forEach(function (c, i) {
+      if (c === 'ّ') { if (lastC) { out = out.slice(0, lastAt) + lastC + out.slice(lastAt); lastAt += lastC.length; } return; }
+      if (c === 'ْ' || c === 'ـ') return;
+      if ((c === 'و' || c === 'ي') && i > 0 && /[\u0621-\u064A]/.test(a[i - 1]) && a[i - 1] !== 'ا') { out += c === 'و' ? (i < a.length - 1 && /[اىة]/.test(a[i + 1]) ? 'w' : 'u') : (i < a.length - 1 && /[اىة]/.test(a[i + 1]) ? 'y' : 'i'); return; }
+      out += ROM[c] != null ? ROM[c] : toWestern(c);
+      if (/[\u0621-\u064A]/.test(c) && !/[اأإآىة]/.test(c)) { lastC = ROM[c] || ''; lastAt = out.length; }
+    });
+    return out.replace(/\bal(?=[tdsznrl])/g, 'al-').replace(/aa+/g, 'aa');
+  }
+  /** undo history of text states */
+  function history(limit) { var past = [], future = []; limit = limit || 100; return { push: function (v) { if (past[past.length - 1] === v) return; past.push(v); if (past.length > limit) past.shift(); future = []; }, undo: function (cur) { if (!past.length) return null; future.push(cur); return past.pop(); }, redo: function (cur) { if (!future.length) return null; past.push(cur); return future.pop(); }, sizes: function () { return [past.length, future.length]; } }; }
+  return { COMMON: COMMON, suggest: suggest, lastWord: lastWord, fixLayout: fixLayout, stripHarakat: stripHarakat, toWestern: toWestern, romanize: romanize, history: history, ROWS: ROWS, BY_CODE: BY_CODE, PHONETIC: PHONETIC, HARAKAT: HARAKAT, mapKey: mapKey, insert: insert, backspace: backspace, toIndic: toIndic };
 });

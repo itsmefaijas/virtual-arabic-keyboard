@@ -16,7 +16,10 @@
 <header class="top"><h1>Virtual Arabic Keyboard</h1><p class="ar" dir="rtl">لوحة مفاتيح عربية</p></header>
 <main>
 <section class="card">
+  <div class="quick ar" id="quick" dir="rtl" aria-label="Quick phrases"></div>
   <textarea id="text" class="ar" dir="rtl" lang="ar" spellcheck="false" placeholder="اكتب هنا…"></textarea>
+  <p class="rom" id="rom" aria-live="polite"></p>
+  <div class="sugg ar" id="sugg" dir="rtl" aria-label="Word suggestions"></div>
   <div class="row">
     <label class="field">Layout<select id="layout"><option value="standard">Standard Arabic (101)</option><option value="phonetic">Phonetic (s = س, b = ب)</option></select></label>
     <label class="field"><span><input id="phys" type="checkbox" checked> Use my keyboard too</span></label>
@@ -24,6 +27,8 @@
     <label class="field">Size<input id="size" type="range" min="1" max="3" step="0.1" value="1.6"></label>
   </div>
   <div class="row"><button class="primary" id="copy" type="button">Copy</button><button id="wa" type="button">Share on WhatsApp</button><button id="search" type="button">Search Google</button><button id="clear" type="button">Clear</button><span class="note" id="count"></span></div>
+  <div class="row tools"><button id="undo" type="button" disabled>↶ Undo</button><button id="redo" type="button" disabled>↷ Redo</button><button id="fixAr" type="button" title="Turns hgsghl into السلام">Typed in English by mistake? Fix it</button><button id="fixEn" type="button">Arabic letters → English keys</button><button id="noHar" type="button">Remove harakat</button><button id="digW" type="button">٠١٢ → 012</button><button id="digA" type="button">012 → ٠١٢</button><button id="speak" type="button">🔊 Read aloud</button><button id="dl" type="button">Download .txt</button><button id="snap" type="button">Save as snippet</button></div>
+  <div id="snips" class="snips ar" dir="rtl"></div>
   <div class="kb ar" id="kb" aria-label="On-screen Arabic keyboard"></div>
   <h3>Harakat</h3><div class="har ar" id="har"></div>
 </section>

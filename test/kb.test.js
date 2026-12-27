@@ -24,3 +24,19 @@ test('editing helpers', () => {
   assert.deepEqual(K.backspace('a😀', 3, 3), { value: 'a', caret: 1 });
   assert.equal(K.toIndic('OMR 12'), 'OMR ١٢');
 });
+test('suggestions', () => {
+  assert.ok(K.COMMON.length > 120); assert.equal(new Set(K.COMMON).size, K.COMMON.length);
+  assert.ok(K.suggest('مس').includes('مساء الخير')); assert.ok(K.suggest('مس').includes('مسقط'));
+  assert.ok(K.suggest('اهل').includes('أهلا وسهلا')); assert.deepEqual(K.suggest(''), []); assert.ok(K.suggest('ش', 3).length <= 3);
+  assert.deepEqual(K.lastWord('أنا في مسق', 10), { word: 'مسق', start: 7 }); assert.deepEqual(K.lastWord('hi ', 3), { word: '', start: 3 });
+});
+test('wrong layout fix', () => {
+  assert.equal(K.fixLayout('hgsghl ugd;l', 'toArabic'), 'السلام عليكم');
+  assert.equal(K.fixLayout('السلام', 'toLatin'), 'hgsghl');
+  assert.equal(K.fixLayout('HGSGHL', 'toArabic'), 'السلام');
+});
+test('harakat, digits, romanize, history', () => {
+  assert.equal(K.stripHarakat('مَرْحَبًا'), 'مرحبا'); assert.equal(K.toWestern('٢٠٢٦ ۱۲'), '2026 12');
+  assert.equal(K.romanize('شكرا'), 'shkra'); assert.equal(K.romanize('مُحَمَّد'), 'muhammad'); assert.equal(K.romanize('حبيبي'), 'hbibi');
+  const h = K.history(); h.push('a'); h.push('ab'); assert.equal(h.undo('abc'), 'ab'); assert.equal(h.undo('ab'), 'a'); assert.equal(h.redo('a'), 'ab'); assert.equal(h.undo('ab'), 'a'); assert.equal(h.undo('a'), null);
+});

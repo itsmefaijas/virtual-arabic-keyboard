@@ -10,6 +10,11 @@ Type Arabic on any computer without installing a keyboard: click the keys on scr
 - Physical typing in two layouts: standard Arabic (101) by key position, or phonetic by letter sound
 - Harakat row (fatha, kasra, damma, sukun, shadda, tanween, tatweel)
 - Arabic-Indic digits option, adjustable text size, right-to-left text box
+- Word suggestions as you type (greetings, everyday words, Gulf cities) and a bar of quick phrases such as السلام عليكم and إن شاء الله
+- Fix text typed with the wrong keyboard: `hgsghl ugd;l` becomes السلام عليكم, and back again
+- Remove harakat, switch digits between ٠١٢ and 012, for the whole text or a selection
+- A rough Latin reading under the text, read aloud with your device's Arabic voice
+- Undo and redo (Ctrl+Z), keys light up as you type, saved snippets for text you use often, download as .txt
 - Copy, share on WhatsApp, search Google; text and settings remembered in your browser
 
 ## Phonetic layout
