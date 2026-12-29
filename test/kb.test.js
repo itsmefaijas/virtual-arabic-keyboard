@@ -22,7 +22,7 @@ test('editing helpers', () => {
   assert.deepEqual(K.backspace('سلام', 4, 4), { value: 'سلا', caret: 3 });
   assert.deepEqual(K.backspace('ab', 0, 2), { value: '', caret: 0 });
   assert.deepEqual(K.backspace('a😀', 3, 3), { value: 'a', caret: 1 });
-  assert.equal(K.toIndic('OMR 12'), 'OMR ١٢');
+  assert.equal(K.toIndic('RO 12'), 'RO ١٢');
 });
 test('suggestions', () => {
   assert.ok(K.COMMON.length > 120); assert.equal(new Set(K.COMMON).size, K.COMMON.length);
